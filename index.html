@@ -262,7 +262,6 @@ details.sq[open] summary::before{content:"−"}
     <label id="gname-l">Full name<input type="text" id="gname" autocomplete="name" maxlength="80"></label>
     <label>Email<input type="email" id="gemail" autocomplete="email"></label>
     <label>Password<input type="password" id="gpass" autocomplete="new-password" minlength="6"></label>
-    <label class="chk" id="gconsent-l"><input type="checkbox" id="gconsent"> I agree that my name, email and study progress are visible to the app owner.</label>
     <label class="chk"><input type="checkbox" id="gremember" checked> Keep me logged in on this device</label>
     <div id="gerr" class="gerr" role="alert"></div>
     <div id="gok" class="gok" role="status"></div>
@@ -1042,7 +1041,7 @@ const ok=m=>{$("gok").textContent=m||"";$("gerr").textContent=""};
 const getCookie=n=>{try{const m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));return m?decodeURIComponent(m[1]):""}catch(e){return ""}};
 const setCookie=(n,v,days)=>{try{document.cookie=n+"="+encodeURIComponent(v)+"; Max-Age="+(days*86400)+"; Path=/; SameSite=Lax; Secure"}catch(e){}};
 function setMode(m){mode=m;$("tab-signup").classList.toggle("on",m==="signup");$("tab-login").classList.toggle("on",m==="login");
- $("gname-l").classList.toggle("hide",m!=="signup");$("gconsent-l").classList.toggle("hide",m!=="signup");$("gforgot").classList.toggle("hide",m!=="login");
+ $("gname-l").classList.toggle("hide",m!=="signup");$("gforgot").classList.toggle("hide",m!=="login");
  $("gsubmit").textContent=m==="signup"?"Create account":"Log in";$("gpass").autocomplete=m==="signup"?"new-password":"current-password";err("")}
 document.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.g)));
 const remembered=getCookie("llt_email");if(remembered){$("gemail").value=remembered;setMode("login")}
@@ -1055,7 +1054,7 @@ const auth=firebase.auth(),fs=firebase.firestore();
 const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
 $("gform").addEventListener("submit",async ev=>{ev.preventDefault();
  const email=$("gemail").value.trim(),pass=$("gpass").value,name=$("gname").value.trim();
- if(mode==="signup"){if(!name)return err("Please enter your full name.");if(!$("gconsent").checked)return err("Please tick the agreement box to create an account.")}
+ if(mode==="signup"&&!name)return err("Please enter your full name.");
  if(!email)return err("Please enter your email.");if(pass.length<6)return err("Password must be at least 6 characters.");
  $("gsubmit").disabled=true;err("");
  try{
