@@ -227,8 +227,14 @@ details.sq[open] summary::before{content:"−"}
 .gwait{text-align:center;color:var(--muted);padding:20px 0}
 .acct{position:absolute;top:14px;right:0;display:flex;align-items:center;gap:10px;z-index:3;font-size:14px;color:#d4eadc}
 .acct b{color:#fff;font-weight:600;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct button{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;font-size:13px}
-.acct button:hover{background:rgba(255,255,255,.1)}
+.acct button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:0;background:#fff;color:#0b5a34;cursor:pointer;font-size:14px;font-weight:600}
+.acct button:hover{background:#e3f1e8}
+.acct button svg{width:16px;height:16px}
+.btn svg{width:18px;height:18px}
+.acctcard{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+.acctcard .who{flex:1;min-width:200px}
+.acctcard .who b{display:block;font-size:17px}
+.acctcard .who span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 .top .in{position:relative}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
@@ -1028,7 +1034,7 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const A=window.__app;
 const gate=$("gate");
-let mode="signup",pendingName="",docRef=null,syncT=null,me=null;
+let mode="signup",pendingName="",docRef=null,syncT=null,me=null,curName="";
 const showGate=()=>{gate.classList.remove("hide");$("gwait").classList.add("hide");$("gbody").classList.remove("hide");document.body.style.overflow="hidden"};
 const hideGate=()=>{gate.classList.add("hide");document.body.style.overflow=""};
 const err=m=>{$("gerr").textContent=m||"";$("gok").textContent=""};
@@ -1063,7 +1069,10 @@ $("gform").addEventListener("submit",async ev=>{ev.preventDefault();
 $("gforgot").addEventListener("click",async()=>{const email=$("gemail").value.trim();if(!email)return err("Enter your email first, then tap Forgot password.");try{await auth.sendPasswordResetEmail(email);ok("A reset link has been sent to "+email+".")}catch(e){err(fbMsg(e))}});
 const isAdmin=u=>u&&u.email&&u.email.toLowerCase()===ADMIN;
 function setAcct(name){let el=$("acct");if(!el){el=document.createElement("div");el.id="acct";el.className="acct";document.querySelector(".top .in").appendChild(el)}
- el.innerHTML=`<span>Logged in as</span><b>${esc(name)}</b><button type="button" id="logout">Log out</button>`;$("logout").addEventListener("click",()=>{clearTimeout(syncT);sync().finally(()=>auth.signOut())})}
+ curName=name;el.innerHTML=`<span>Logged in as</span><b>${esc(name)}</b><button type="button" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Log out</button>`}
+const logout=()=>{clearTimeout(syncT);sync().finally(()=>auth.signOut())};
+document.addEventListener("click",e=>{if(e.target.closest("[data-logout]"))logout()});
+const home0=A.V.home;A.V.home=()=>home0()+(me?`<div class="sheet acctcard"><div class="who"><b>${esc(curName)}</b><span>${esc(me.email)}</span></div><button type="button" class="btn red" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg> Log out</button></div>`:"");
 async function sync(){if(!docRef)return;const L=A.S.last||{};const v=Object.values(L);try{await docRef.update({progress:L,answered:v.length,correct:v.filter(x=>x===1).length,lastSeen:ts()})}catch(e){console.warn("sync",e&&e.code)}}
 window.__onSave=()=>{clearTimeout(syncT);syncT=setTimeout(sync,1500)};
 // members (admin)
