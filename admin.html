@@ -7,13 +7,13 @@
 <title>Members Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work dashboard for one owner: calm, exact
    IDEA the trainer's own green cover, opened onto a live register of who signed up
    PICTURE the live feed of sign-ups, newest on top, each new arrival flashing in
    COLOUR pale sage desk, white sheets, cedar green lead, flag red only for alerts; night is cedar-black
-   TYPE Libre Caslon Text for titles and figures, IBM Plex Sans for interface
+   TYPE Readex Pro for titles, figures and interface, Amiri for the Arabic line
    LAYOUT band with title and live dot; figures row; feed with search and sort; phone stacks */
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f5f1,#0b110e);--sheet:light-dark(#fff,#141d18);--paper:light-dark(#f7f9f6,#18231d);
@@ -24,13 +24,13 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 .top{background:var(--band);color:#fff;padding:0 max(4vw,16px);position:relative}
-.top::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(#c8102e 0 60%,#fff 60% 100%)}
+.top::before{content:"";position:absolute;inset:0 0 auto 0;height:9px;background:linear-gradient(#c8102e 0 33%,#fff 33% 67%,#c8102e 67%)}
 .top .in{max-width:1100px;margin:0 auto;padding:30px 0 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
 .top .ar{font:400 22px/1.2 "Amiri",serif;color:#cfe7d9;margin:0 0 6px}
-h1{font:700 clamp(28px,4vw,40px)/1.05 "Libre Caslon Text",Georgia,serif;letter-spacing:-.02em;margin:0}
+h1{font:700 clamp(28px,4vw,40px)/1.05 "Readex Pro",sans-serif;letter-spacing:-.02em;margin:0}
 .live{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#d4eadc;margin-top:10px}
 .dot{width:9px;height:9px;border-radius:50%;background:#8a9a90}
 .dot.on{background:#5ee08f;box-shadow:0 0 0 0 rgba(94,224,143,.6);animation:pulse 2s infinite}
@@ -45,7 +45,7 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Libre Caslon Text",Georgia,serif;letter-s
 .wrap{max-width:calc(1100px + 2*max(4vw,16px));margin:0 auto;padding:28px max(4vw,16px) 56px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .kpi{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
-.kpi b{display:block;font:700 34px/1.05 "Libre Caslon Text",serif;color:var(--cedar);font-variant-numeric:tabular-nums}
+.kpi b{display:block;font:700 34px/1.05 "Readex Pro",sans-serif;color:var(--cedar);font-variant-numeric:tabular-nums}
 .kpi span{font-size:13px;color:var(--muted)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .bar input,.bar select{height:42px;border:1px solid var(--line);border-radius:var(--r2);background:var(--sheet);padding:0 12px;font-size:16px}
@@ -55,17 +55,17 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Libre Caslon Text",Georgia,serif;letter-s
 .u.fresh{background:var(--new);border-color:#d4a900}
 .u.flash{animation:flash 2.4s ease-out}
 @keyframes flash{0%{transform:scale(.98);box-shadow:0 0 0 4px rgba(76,194,134,.6)}100%{transform:none}}
-.av{width:44px;height:44px;border-radius:12px;background:var(--cedar2);color:var(--cedar);display:grid;place-items:center;font:700 18px "Libre Caslon Text",serif;grid-area:av;align-self:start}
+.av{width:44px;height:44px;border-radius:12px;background:var(--cedar2);color:var(--cedar);display:grid;place-items:center;font:700 18px "Readex Pro",sans-serif;grid-area:av;align-self:start}
 .nm{grid-area:nm;font-weight:600;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{font-size:12px;font-weight:600;color:#7a5b00;background:#ffe58a;border-radius:999px;padding:1px 8px}
 .em{grid-area:em;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.st{grid-area:st;display:grid;grid-template-columns:repeat(3,auto);gap:2px 18px;text-align:right;font-variant-numeric:tabular-nums}
+.st{grid-area:st;display:grid;grid-template-columns:repeat(4,auto);gap:2px 18px;text-align:right;font-variant-numeric:tabular-nums}
 .st b{font-size:16px}
 .st span{font-size:12px;color:var(--muted)}
 .when{grid-area:when;font-size:13px;color:var(--muted)}
 .empty,.msg{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
 .card{max-width:420px;margin:40px auto;background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--sh)}
-.card h2{font:700 24px/1.2 "Libre Caslon Text",serif;margin:0 0 16px}
+.card h2{font:700 24px/1.2 "Readex Pro",sans-serif;margin:0 0 16px}
 .card label{display:grid;gap:6px;font-size:14px;font-weight:500;margin-bottom:12px}
 .card input{height:46px;border:1px solid var(--line);border-radius:var(--r2);background:var(--sheet);padding:0 14px;font-size:16px}
 .card .btn{width:100%;height:48px}
@@ -117,7 +117,7 @@ function render(){
  const fresh=u=>ms(u.createdAt)>lastVisit||!ms(u.createdAt);
  main.innerHTML=`<div class="kpis"><div class="kpi"><b>${users.length}</b><span>members in total</span></div><div class="kpi"><b>${today}</b><span>new today</span></div><div class="kpi"><b>${week}</b><span>new in the last 7 days</span></div><div class="kpi"><b>${active}</b><span>active in the last 7 days</span></div></div>
  <div class="bar"><input type="search" id="q" placeholder="Search name or email" value="${esc(q)}" aria-label="Search members"><select id="sort" aria-label="Sort"><option value="joined" ${sort==="joined"?"selected":""}>Newest sign-ups first</option><option value="seen" ${sort==="seen"?"selected":""}>Recently active first</option></select><button class="btn" id="notif" type="button">${"Notification" in window&&Notification.permission==="granted"?"Notifications on":"Turn on notifications"}</button><button class="btn" id="copy" type="button">Copy emails</button></div>
- <div class="feed">${list.map(u=>{const a=+u.answered||0,c=+u.correct||0;return `<div class="u ${fresh(u)?"fresh":""} ${flashIds.has(u._id)?"flash":""}"><div class="av">${esc((u.name||"?").trim().charAt(0).toUpperCase())}</div><div class="nm">${esc(u.name||"Unnamed")}${fresh(u)?'<span class="tag">New</span>':""}</div><div class="st"><b>${esc(+u.visits||0)}</b><b>${esc(a)}</b><b>${a?Math.round(c/a*100)+"%":"–"}</b><span>visits</span><span>answered</span><span>score</span></div><div class="em">${esc(u.email)}</div><div class="when" title="${esc(full(u.createdAt))}">Joined ${esc(ago(u.createdAt))} · last seen ${esc(ago(u.lastSeen))}</div></div>`}).join("")||`<div class="empty">${users.length?"No match.":"No members yet. Share the app link and new sign-ups will appear here instantly."}</div>`}</div>
+ <div class="feed">${list.map(u=>{const a=+u.answered||0,c=+u.correct||0;return `<div class="u ${fresh(u)?"fresh":""} ${flashIds.has(u._id)?"flash":""}"><div class="av">${esc((u.name||"?").trim().charAt(0).toUpperCase())}</div><div class="nm">${esc(u.name||"Unnamed")}${fresh(u)?'<span class="tag">New</span>':""}</div><div class="st"><b>${esc(+u.visits||0)}</b><b>${esc(a)}</b><b>${a?Math.round(c/a*100)+"%":"–"}</b><b>${u.cdm&&u.cdm.visits?esc(+u.cdm.visits):"–"}</b><span>visits</span><span>answered</span><span>score</span><span>CDM visits</span></div><div class="em">${esc(u.email)}</div><div class="when" title="${esc(full(u.createdAt))}">Joined ${esc(ago(u.createdAt))} · last seen ${esc(ago(u.lastSeen))}</div></div>`}).join("")||`<div class="empty">${users.length?"No match.":"No members yet. Share the app link and new sign-ups will appear here instantly."}</div>`}</div>
  <p class="small" style="margin-top:16px">"New" marks members who joined since your last visit to this page. The list updates live while this page is open.</p>`;
  flashIds.clear();
  $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(p,p)});
