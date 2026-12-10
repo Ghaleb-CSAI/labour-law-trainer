@@ -59,7 +59,7 @@ h1{font:700 clamp(28px,4vw,40px)/1.05 "Readex Pro",sans-serif;letter-spacing:-.0
 .nm{grid-area:nm;font-weight:600;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tag{font-size:12px;font-weight:600;color:#7a5b00;background:#ffe58a;border-radius:999px;padding:1px 8px}
 .em{grid-area:em;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-.st{grid-area:st;display:grid;grid-template-columns:repeat(4,auto);gap:2px 18px;text-align:right;font-variant-numeric:tabular-nums}
+.st{grid-area:st;display:grid;grid-template-columns:repeat(5,auto);gap:2px 18px;text-align:right;font-variant-numeric:tabular-nums}
 .st b{font-size:16px}
 .st span{font-size:12px;color:var(--muted)}
 .when{grid-area:when;font-size:13px;color:var(--muted)}
@@ -97,6 +97,7 @@ const $=id=>document.getElementById(id);
 const main=$("main");
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ms=t=>t&&t.toMillis?t.toMillis():0;
+const seenAt=u=>Math.max(ms(u.lastSeen),ms(u.cdm&&u.cdm.lastSeen),ms(u.turbo&&u.turbo.lastSeen));
 const ago=t=>{const m=ms(t);if(!m)return "just now";const s=(Date.now()-m)/1000;if(s<60)return "just now";if(s<3600)return Math.floor(s/60)+" min ago";if(s<86400)return Math.floor(s/3600)+" h ago";if(s<7*86400)return Math.floor(s/86400)+" d ago";return new Date(m).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
 const full=t=>ms(t)?new Date(ms(t)).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
 let lastVisit=0;try{lastVisit=+localStorage.getItem("llt-admin-lastvisit")||0}catch(e){}
@@ -111,13 +112,13 @@ function loginCard(note){setLive(false,"Signed out");$("who").classList.add("hid
  $("lf").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textContent="";try{await auth.signInWithEmailAndPassword($("le").value.trim(),$("lp").value)}catch(er){$("lerr").textContent=({"auth/invalid-credential":"Wrong email or password.","auth/too-many-requests":"Too many attempts. Wait a moment."})[er.code]||"Could not log in. Try again."}})}
 function render(){
  const now=Date.now(),day=new Date();day.setHours(0,0,0,0);
- const today=users.filter(u=>ms(u.createdAt)>=day.getTime()).length,week=users.filter(u=>ms(u.createdAt)>=now-7*864e5).length,active=users.filter(u=>ms(u.lastSeen)>=now-7*864e5).length;
+ const today=users.filter(u=>ms(u.createdAt)>=day.getTime()).length,week=users.filter(u=>ms(u.createdAt)>=now-7*864e5).length,active=users.filter(u=>seenAt(u)>=now-7*864e5).length;
  let list=users.filter(u=>!q||(u.name||"").toLowerCase().includes(q)||(u.email||"").toLowerCase().includes(q));
- list.sort(sort==="joined"?(a,b)=>(ms(b.createdAt)||now)-(ms(a.createdAt)||now):(a,b)=>ms(b.lastSeen)-ms(a.lastSeen));
+ list.sort(sort==="joined"?(a,b)=>(ms(b.createdAt)||now)-(ms(a.createdAt)||now):(a,b)=>seenAt(b)-seenAt(a));
  const fresh=u=>ms(u.createdAt)>lastVisit||!ms(u.createdAt);
  main.innerHTML=`<div class="kpis"><div class="kpi"><b>${users.length}</b><span>members in total</span></div><div class="kpi"><b>${today}</b><span>new today</span></div><div class="kpi"><b>${week}</b><span>new in the last 7 days</span></div><div class="kpi"><b>${active}</b><span>active in the last 7 days</span></div></div>
  <div class="bar"><input type="search" id="q" placeholder="Search name or email" value="${esc(q)}" aria-label="Search members"><select id="sort" aria-label="Sort"><option value="joined" ${sort==="joined"?"selected":""}>Newest sign-ups first</option><option value="seen" ${sort==="seen"?"selected":""}>Recently active first</option></select><button class="btn" id="notif" type="button">${"Notification" in window&&Notification.permission==="granted"?"Notifications on":"Turn on notifications"}</button><button class="btn" id="copy" type="button">Copy emails</button></div>
- <div class="feed">${list.map(u=>{const a=+u.answered||0,c=+u.correct||0;return `<div class="u ${fresh(u)?"fresh":""} ${flashIds.has(u._id)?"flash":""}"><div class="av">${esc((u.name||"?").trim().charAt(0).toUpperCase())}</div><div class="nm">${esc(u.name||"Unnamed")}${fresh(u)?'<span class="tag">New</span>':""}</div><div class="st"><b>${esc(+u.visits||0)}</b><b>${esc(a)}</b><b>${a?Math.round(c/a*100)+"%":"–"}</b><b>${u.cdm&&u.cdm.visits?esc(+u.cdm.visits):"–"}</b><span>visits</span><span>answered</span><span>score</span><span>CDM visits</span></div><div class="em">${esc(u.email)}</div><div class="when" title="${esc(full(u.createdAt))}">Joined ${esc(ago(u.createdAt))} · last seen ${esc(ago(u.lastSeen))}</div></div>`}).join("")||`<div class="empty">${users.length?"No match.":"No members yet. Share the app link and new sign-ups will appear here instantly."}</div>`}</div>
+ <div class="feed">${list.map(u=>{const a=+u.answered||0,c=+u.correct||0;return `<div class="u ${fresh(u)?"fresh":""} ${flashIds.has(u._id)?"flash":""}"><div class="av">${esc((u.name||"?").trim().charAt(0).toUpperCase())}</div><div class="nm">${esc(u.name||"Unnamed")}${fresh(u)?'<span class="tag">New</span>':""}</div><div class="st"><b>${esc(+u.visits||0)}</b><b>${esc(a)}</b><b>${a?Math.round(c/a*100)+"%":"–"}</b><b>${u.cdm&&u.cdm.visits?esc(+u.cdm.visits):"–"}</b><b>${u.turbo&&u.turbo.visits?esc(+u.turbo.visits):"–"}</b><span>visits</span><span>answered</span><span>score</span><span>CDM visits</span><span>Turbo visits</span></div><div class="em">${esc(u.email)}</div><div class="when" title="${esc(full(u.createdAt))}">Joined ${esc(ago(u.createdAt))} · last seen ${esc(ago({toMillis:()=>seenAt(u)}))}</div></div>`}).join("")||`<div class="empty">${users.length?"No match.":"No members yet. Share the app link and new sign-ups will appear here instantly."}</div>`}</div>
  <p class="small" style="margin-top:16px">"New" marks members who joined since your last visit to this page. The list updates live while this page is open.</p>`;
  flashIds.clear();
  $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;render();const n=$("q");n.focus();n.setSelectionRange(p,p)});
